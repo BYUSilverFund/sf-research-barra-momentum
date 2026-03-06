@@ -1,7 +1,7 @@
 [project]
-name = "sf-research"
+name = "sf-research-barra-momentum"
 version = "0.1.0"
-description = "Research Module Reserachers"
+description = "Research repository for barra momentum signal."
 readme = "README.md"
 requires-python = ">=3.13, <3.14"
 dependencies = [
