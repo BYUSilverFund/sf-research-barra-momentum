@@ -5,7 +5,7 @@ from sf_backtester import BacktestConfig, BacktestRunner, SlurmConfig
 
 def run_backtest():
     # Load environment variables from .env file
-    load_dotenv()
+    load_dotenv(override=True)
 
     project_root = os.getcwd()
 

@@ -71,13 +71,16 @@ def create_alphas(df: pl.DataFrame) -> pl.DataFrame:
             .alias('alpha_lag')
         )
         # Apply filters
+        .sort('barrid', 'date')
         .filter(
-            pl.col('price').ge(5),          # Price greater than or equal to 5
-            pl.col('alpha').is_not_null()   # Non-null alpha
+            pl.col('price').shift(1).over('barrid').ge(5),
+            pl.col('barra_momentum').is_not_null(),
+            pl.col("predicted_beta").is_not_null(),
+            pl.col("specific_risk").is_not_null(),
         )
     )
 
 if __name__ == "__main__":
     data = load_data()
     alphas = create_alphas(data)
-    alphas.write_parquet('data/alphas.parquet')
+    alphas.write_parquet('data/signal.parquet')

@@ -1,7 +1,7 @@
 import marimo
 
 __generated_with = "0.19.7"
-app = marimo.App(width="full")
+app = marimo.App(width="full", auto_download=["ipynb"])
 
 
 @app.cell
@@ -97,7 +97,7 @@ def _(marimo):
 
 @app.cell
 def _(sfr, signal_df_filtered):
-    sfr.get_signal_stats(signal_df_filtered, column='signal')
+    sfr.get_signal_stats(signal_df_filtered, column='barra_momentum')
     return
 
 
@@ -105,7 +105,7 @@ def _(sfr, signal_df_filtered):
 def _(signal_df_filtered):
     import matplotlib.pyplot as plt
     plt.style.use('default')
-    _signal_values = signal_df_filtered.select('signal').to_numpy().flatten()
+    _signal_values = signal_df_filtered.select('barra_momentum').to_numpy().flatten()
     plt.figure(figsize=(10, 6))
     plt.hist(_signal_values, bins=50, color='steelblue', edgecolor='black', alpha=0.7)
     plt.title("Signal Distribution")
@@ -145,7 +145,7 @@ def _(n_quantiles, sfr, signal_df_filtered):
     quantile_df = sfr.generate_quantile_ports(
         signal_df_filtered,
         num_bins=n_quantiles.value,
-        signal_col='alpha'
+        signal_col='barra_momentum'
     ).drop_nulls()
     return (quantile_df,)
 
@@ -260,7 +260,7 @@ def _(np, pl, ports_long):
         ])
         .with_columns([
             (pl.col("cum_log_return").exp() - 1).alias("total_return"),
-            (pl.col("mean_return") / pl.col("std_return")).alias("sharpe_ratio"),
+            (pl.col("mean_return") / pl.col("std_return")).mul(pl.lit(252).sqrt()).alias("sharpe_ratio"),
             (pl.col("mean_return") * 252).alias("annual_return"),  # Assuming daily data
             (pl.col("std_return") * np.sqrt(252)).alias("annual_vol"),
         ])
